@@ -41,6 +41,27 @@
       margin: 0 0 0.25rem;
     }
     .collections-section .portfolio-video-caption p { font-size: 0.8rem; }
+
+    /* Muted preview controls; native controls appear during sound playback. */
+    .collections-section .collection-card.real-video { position: relative; }
+    .collections-section .preview-sound,
+    .collections-section .preview-pause {
+      position: absolute; z-index: 3; color: #fff; font: inherit;
+      border: 0; cursor: pointer;
+    }
+    .collections-section .preview-sound {
+      inset: 0; width: 100%; height: 100%; background: transparent;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 0.65rem; box-sizing: border-box;
+    }
+    .collections-section .preview-sound span,
+    .collections-section .preview-pause {
+      background: rgba(0,0,0,0.78); border-radius: 0.5rem;
+      padding: 0.45rem 0.6rem; font-size: 0.75rem; line-height: 1.25;
+    }
+    .collections-section .preview-pause { top: 0.5rem; right: 0.5rem; z-index: 4; }
+    .collections-section .preview-sound:focus-visible,
+    .collections-section .preview-pause:focus-visible { outline: 2px solid white; outline-offset: -3px; }
   </style>
 </head>
 <body>
@@ -97,10 +118,14 @@
         <div class="collection-grid">
           <article class="portfolio-video-item">
             <div class="collection-card real-video">
-              <video controls playsinline preload="metadata" aria-label="LUSH Yuzu Cheesecake product review">
+              <video class="portfolio-preview" autoplay muted loop playsinline controls preload="metadata" aria-label="LUSH Yuzu Cheesecake product review">
                 <source src="lush-yuzu-cheesecake.mp4" type="video/mp4">
                 Your browser does not support embedded video.
               </video>
+              <button class="preview-sound" type="button" aria-label="Restart LUSH video with sound" hidden>
+                <span>▶ Play with sound</span>
+              </button>
+              <button class="preview-pause" type="button" aria-label="Pause muted preview" hidden>Pause preview</button>
             </div>
             <div class="portfolio-video-caption">
               <h4>LUSH — Yuzu Cheesecake</h4>
@@ -286,6 +311,84 @@
   <div class="cursor-ring" aria-hidden="true"></div>
 
   <script src="script.js"></script>
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      document.querySelectorAll('.real-video').forEach(card => {
+        const video = card.querySelector('video.portfolio-preview');
+        const sound = card.querySelector('.preview-sound');
+        const pause = card.querySelector('.preview-pause');
+        if (!video || !sound || !pause) return;
+
+        let mode = 'preview';
+        let request = 0;
+        let userPaused = reducedMotion.matches;
+        const setPreviewUI = (show) => {
+          sound.hidden = !show;
+          pause.hidden = !show;
+          video.controls = !show;
+        };
+        const syncPause = () => {
+          pause.textContent = video.paused ? 'Play preview' : 'Pause preview';
+          pause.setAttribute('aria-label', video.paused ? 'Play muted preview' : 'Pause muted preview');
+        };
+        const preview = (position) => {
+          ++request;
+          mode = 'preview';
+          video.muted = true;
+          video.loop = true;
+          if (Number.isFinite(position)) {
+            try { video.currentTime = position; } catch (_) {}
+          }
+          setPreviewUI(true);
+          if (userPaused) video.pause();
+          else video.play().catch(() => {});
+          syncPause();
+        };
+        const startSound = (trigger) => {
+          if (mode === 'click' || (mode === 'hover' && trigger === 'hover')) return;
+          if (trigger === 'hover' && (userPaused || reducedMotion.matches)) return;
+          const oldTime = video.currentTime;
+          const id = ++request;
+          mode = trigger;
+          video.pause();
+          video.loop = false;
+          try { video.currentTime = 0; } catch (_) {}
+          video.muted = false;
+          video.play().then(() => {
+            if (id === request) setPreviewUI(false);
+          }).catch(() => {
+            if (id === request) preview(oldTime);
+          });
+        };
+
+        sound.addEventListener('click', () => startSound('click'));
+        card.addEventListener('pointerenter', event => {
+          if (event.pointerType === 'mouse') startSound('hover');
+        });
+        card.addEventListener('pointerleave', event => {
+          if (event.pointerType === 'mouse' && mode === 'hover') preview();
+        });
+        pause.addEventListener('click', () => {
+          if (video.paused) {
+            userPaused = false;
+            video.play().catch(() => {});
+          } else {
+            userPaused = true;
+            video.pause();
+          }
+          syncPause();
+        });
+        video.addEventListener('play', syncPause);
+        video.addEventListener('pause', syncPause);
+        video.addEventListener('ended', () => {
+          if (mode !== 'preview') preview(0);
+        });
+        if (userPaused) video.autoplay = false;
+        preview();
+      });
+    })();
+  </script>
+
 </body>
 </html>
-
