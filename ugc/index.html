@@ -154,13 +154,29 @@
         </div>
       </div>
 
-      <div class="collection-group reveal" hidden>
+      <div class="collection-group reveal">
         <div class="collection-row-heading">
           <h3>Tech</h3>
           <a href="#contact" hidden>View all <span aria-hidden="true">⟶</span></a>
         </div>
         <div class="collection-grid">
-          <a class="collection-card" hidden href="#contact"><img src="assets/work-tech.svg" alt="Tech video example 1"><span class="collection-play">▶</span><span class="duration">0:29</span></a>
+          <article class="portfolio-video-item">
+            <div class="collection-card real-video">
+              <video class="portfolio-preview" autoplay muted loop playsinline controls preload="metadata" aria-label="Logitech POP Mouse product demonstration">
+                <source src="assets/logitech-pop-mouse.mp4" type="video/mp4">
+                Your browser does not support embedded video.
+              </video>
+              <button class="preview-sound" type="button" aria-label="Restart Logitech video with sound" hidden>
+                <span>▶ Play with sound</span>
+              </button>
+              <button class="preview-pause" type="button" aria-label="Pause muted preview" hidden>Pause preview</button>
+            </div>
+            <div class="portfolio-video-caption">
+              <h4>Logitech — POP Mouse</h4>
+              <p>Product Demonstration · Lifestyle Testimonial</p>
+              <p>Independent UGC sample</p>
+            </div>
+          </article>
           <a class="collection-card" hidden href="#contact"><img src="assets/work-student.svg" alt="Tech video example 2"><span class="collection-play">▶</span><span class="duration">0:21</span></a>
           <a class="collection-card" hidden href="#contact"><img src="assets/work-home.svg" alt="Tech video example 3"><span class="collection-play">▶</span><span class="duration">0:26</span></a>
           <a class="collection-card" hidden href="#contact"><img src="assets/work-lifestyle.svg" alt="Tech video example 4"><span class="collection-play">▶</span><span class="duration">0:32</span></a>
