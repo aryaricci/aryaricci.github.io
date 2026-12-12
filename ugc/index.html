@@ -64,10 +64,10 @@
     .collections-section .preview-pause:focus-visible { outline: 2px solid white; outline-offset: -3px; }
     .collections-section .starter-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       width: 100%;
-      max-width: 600px;
+      max-width: 908px;
       overflow: visible;
       margin: 0;
       padding: 0;
@@ -81,7 +81,12 @@
       margin-bottom: 0.4rem;
     }
     @media (max-width: 600px) {
-      .collections-section .starter-grid { gap: 12px; }
+      .collections-section .starter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .collections-section .starter-grid .portfolio-video-item:last-of-type {
+        grid-column: 1 / -1;
+        width: calc(50% - 6px);
+        justify-self: center;
+      }
     }
   </style>
 </head>
@@ -173,7 +178,24 @@
               <p>Independent UGC sample</p>
             </div>
           </article>
-          <a class="collection-card" hidden href="#contact"><img src="assets/featured-placeholder.svg" alt="Beauty video example 2"><span class="collection-play">▶</span><span class="duration">0:31</span></a>
+          <article class="portfolio-video-item">
+            <div class="collection-card real-video">
+              <video class="portfolio-preview" autoplay muted loop playsinline controls preload="metadata" aria-label="Summer Fridays Lip Butter Balm shade comparison">
+                <source src="assets/summer-fridays-lip-butter-balm.mp4" type="video/mp4">
+                Your browser does not support embedded video.
+              </video>
+              <button class="preview-sound" type="button" aria-label="Restart Summer Fridays video with sound" hidden>
+                <span>▶ Play with sound</span>
+              </button>
+              <button class="preview-pause" type="button" aria-label="Pause muted preview" hidden>Pause preview</button>
+            </div>
+            <div class="portfolio-video-caption">
+              <p class="portfolio-category">Beauty</p>
+              <h4>Summer Fridays — Lip Butter Balm</h4>
+              <p>Shade Comparison · Beauty Tutorial</p>
+              <p>Independent UGC sample</p>
+            </div>
+          </article>
           <a class="collection-card" hidden href="#contact"><img src="assets/work-home.svg" alt="Beauty video example 3"><span class="collection-play">▶</span><span class="duration">0:19</span></a>
           <a class="collection-card" hidden href="#contact"><img src="assets/work-lifestyle.svg" alt="Beauty video example 4"><span class="collection-play">▶</span><span class="duration">0:28</span></a>
           <a class="collection-card" hidden href="#contact"><img src="assets/work-food.svg" alt="Beauty video example 5"><span class="collection-play">▶</span><span class="duration">0:22</span></a>
