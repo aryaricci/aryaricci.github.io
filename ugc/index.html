@@ -424,9 +424,12 @@
         };
         const p = {video, sound, pause, cover, sync, stopped: reducedMotion.matches, locked: false};
         players.push(p);
+        let hoverTimer;
         const start = clicked => {
+          clearTimeout(hoverTimer);
           if (active === p) return;
           if (!clicked && (active?.locked || p.stopped || reducedMotion.matches)) return;
+          video.pause();
           active = p;
           p.locked = clicked;
           render();
@@ -439,9 +442,10 @@
         };
         sound.addEventListener('click', () => start(true));
         card.addEventListener('pointerenter', e => {
-          if (e.pointerType === 'mouse') start(false);
+          if (e.pointerType === 'mouse') hoverTimer = setTimeout(() => start(false), 300);
         });
         card.addEventListener('pointerleave', e => {
+          clearTimeout(hoverTimer);
           if (e.pointerType === 'mouse' && !p.locked) release(p);
         });
         pause.addEventListener('click', () => {
