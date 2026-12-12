@@ -44,6 +44,9 @@
 
     /* Muted preview controls; native controls appear during sound playback. */
     .collections-section .collection-card.real-video { position: relative; }
+    .collections-section .real-video .sound-player {
+      position: absolute; inset: 0; z-index: 2; background: #000;
+    }
     .collections-section .preview-cover {
       position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%;
       object-fit: cover; pointer-events: none;
@@ -381,37 +384,43 @@
     (() => {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const players = [];
+      // Keep sound playback on one media element so a user's play gesture
+      // can carry over when Safari switches between portfolio samples.
+      const player = document.createElement('video');
+      player.className = 'sound-player';
+      player.playsInline = true;
+      player.controls = true;
       let active = null;
+      let attempt = 0;
       const render = () => {
         for (const p of players) {
-          const selected = p === active;
-          const blocked = active !== null && !selected;
-          const still = !selected && (blocked || p.stopped);
-          const v = p.video;
-          p.cover.hidden = !still;
+          const selected = active === p;
+          const still = !!active || p.stopped;
+          p.cover.hidden = selected || !still;
           p.sound.hidden = selected;
-          p.pause.hidden = selected || blocked;
-          v.controls = selected;
-          v.loop = !selected;
-          v.autoplay = false;
-          if (selected) continue;
-          v.muted = true;
-          if (still) v.pause();
-          else if (v.paused) v.play().catch(() => {});
+          p.pause.hidden = !!active;
+          if (still) p.video.pause();
+          else if (p.video.paused) p.video.play().catch(() => {});
           p.sync();
         }
       };
-      const release = p => {
-        if (active !== p) return;
+      const release = () => {
+        if (!active) return;
+        ++attempt;
         active = null;
-        p.locked = false;
+        player.pause();
+        player.remove();
         render();
       };
+      player.addEventListener('ended', release);
       document.querySelectorAll('.real-video').forEach(card => {
         const video = card.querySelector('video.portfolio-preview');
         const sound = card.querySelector('.preview-sound');
         const pause = card.querySelector('.preview-pause');
         if (!video || !sound || !pause) return;
+        video.controls = false;
+        video.autoplay = false;
+        video.muted = true;
         const cover = new Image();
         cover.className = 'preview-cover';
         cover.alt = '';
@@ -422,44 +431,47 @@
           pause.textContent = video.paused ? 'Play preview' : 'Pause preview';
           pause.setAttribute('aria-label', video.paused ? 'Play muted preview' : 'Pause muted preview');
         };
-        const p = {video, sound, pause, cover, sync, stopped: reducedMotion.matches, locked: false};
+        const p = {video, sound, pause, cover, sync, stopped: reducedMotion.matches};
         players.push(p);
-        let hoverTimer;
+        let timer;
         const start = clicked => {
-          clearTimeout(hoverTimer);
-          if (active === p) return;
-          if (!clicked && (active?.locked || p.stopped || reducedMotion.matches)) return;
-          video.pause();
+          clearTimeout(timer);
+          if (active === p || (!clicked && (p.stopped || reducedMotion.matches))) return;
+          const id = ++attempt;
+          player.pause();
           active = p;
-          p.locked = clicked;
+          p.clicked = clicked;
+          player.poster = video.poster;
+          player.setAttribute('aria-label', video.getAttribute('aria-label'));
+          card.append(player);
+          player.src = video.currentSrc || video.querySelector('source').src;
+          player.muted = false;
           render();
-          video.currentTime = 0;
-          video.muted = false;
-          const attempt = p.attempt = {};
-          video.play().catch(() => {
-            if (p.attempt === attempt) release(p);
+          player.play().catch(() => {
+            if (id !== attempt) return;
+            release();
+            sound.querySelector('span').textContent = '▶ Play with sound';
           });
         };
         sound.addEventListener('click', () => start(true));
         card.addEventListener('pointerenter', e => {
-          if (e.pointerType === 'mouse') hoverTimer = setTimeout(() => start(false), 300);
+          if (e.pointerType === 'mouse') timer = setTimeout(() => start(false), 180);
         });
         card.addEventListener('pointerleave', e => {
-          clearTimeout(hoverTimer);
-          if (e.pointerType === 'mouse' && !p.locked) release(p);
+          clearTimeout(timer);
+          if (e.pointerType === 'mouse' && active === p && !p.clicked) release();
         });
         pause.addEventListener('click', () => {
+          clearTimeout(timer);
           if (active) return;
           p.stopped = !video.paused;
           render();
         });
         video.addEventListener('play', () => {
-          if (active && active !== p) video.pause();
+          if (active || p.stopped) video.pause();
           sync();
         });
         video.addEventListener('pause', sync);
-        video.addEventListener('ended', () => release(p));
-        video.addEventListener('error', () => release(p));
       });
       render();
     })();
