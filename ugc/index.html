@@ -68,10 +68,10 @@
     .collections-section .preview-pause:focus-visible { outline: 2px solid white; outline-offset: -3px; }
     .collections-section .starter-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
       width: 100%;
-      max-width: 908px;
+      max-width: 1200px;
       overflow: visible;
       margin: 0;
       padding: 0;
@@ -84,13 +84,8 @@
       font-weight: 600;
       margin-bottom: 0.4rem;
     }
-    @media (max-width: 600px) {
+    @media (max-width: 850px) {
       .collections-section .starter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .collections-section .starter-grid .portfolio-video-item:last-of-type {
-        grid-column: 1 / -1;
-        width: calc(50% - 6px);
-        justify-self: center;
-      }
     }
   </style>
 </head>
@@ -197,6 +192,24 @@
               <p class="portfolio-category">Beauty</p>
               <h4>Summer Fridays — Lip Butter Balm</h4>
               <p>Shade Comparison · Beauty Tutorial</p>
+              <p>Independent UGC sample</p>
+            </div>
+          </article>
+          <article class="portfolio-video-item">
+            <div class="collection-card real-video">
+              <video class="portfolio-preview" poster="assets/albolene-poster.webp" autoplay muted loop playsinline controls preload="metadata" aria-label="Albolene Hydrating Cleansing Balm makeup removal test">
+                <source src="assets/albolene-hydrating-cleansing-balm.mp4" type="video/mp4">
+                Your browser does not support embedded video.
+              </video>
+              <button class="preview-sound" type="button" aria-label="Restart Albolene video with sound" hidden>
+                <span>▶ Play with sound</span>
+              </button>
+              <button class="preview-pause" type="button" aria-label="Pause muted preview" hidden>Pause preview</button>
+            </div>
+            <div class="portfolio-video-caption">
+              <p class="portfolio-category">Beauty</p>
+              <h4>Albolene — Hydrating Cleansing Balm</h4>
+              <p>Product Demo · Makeup Removal Test</p>
               <p>Independent UGC sample</p>
             </div>
           </article>
