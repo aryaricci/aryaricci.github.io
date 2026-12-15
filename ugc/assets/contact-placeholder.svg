@@ -1,1 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5f4a40"/><stop offset="1" stop-color="#c4917b"/></linearGradient></defs><rect width="1200" height="900" fill="url(#g)"/><circle cx="930" cy="220" r="220" fill="none" stroke="rgba(255,255,255,.25)"/><text x="70" y="730" fill="white" font-family="Georgia" font-size="72">LET’S CREATE</text><text x="74" y="785" fill="rgba(255,255,255,.75)" font-family="Arial" font-size="20" letter-spacing="6">GET IN TOUCH</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title">
+  <title id="title">An editorial postcard from Arya Ricci</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#70253a"/><stop offset="1" stop-color="#340b17"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#fffaf1"/><stop offset="1" stop-color="#eadbca"/>
+    </linearGradient>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".65" fill="#fff3e7" opacity=".16"/>
+    </pattern>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.8">
+      <feDropShadow dx="0" dy="25" stdDeviation="23" flood-color="#21050c" flood-opacity=".46"/>
+    </filter>
+    <pattern id="paperdots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".55" fill="#5c1526" opacity=".075"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#dots)"/>
+  <g fill="none" stroke="#d9b4ab" stroke-opacity=".35">
+    <rect x="36" y="36" width="1128" height="828" rx="2"/>
+    <rect x="48" y="48" width="1104" height="804" rx="2" stroke-width=".6"/>
+    <circle cx="1070" cy="90" r="190" stroke-width="1"/>
+    <circle cx="1070" cy="90" r="203" stroke-width=".6"/>
+    <circle cx="110" cy="827" r="144" stroke-width="1"/>
+  </g>
+  <g transform="translate(600 445) rotate(7)">
+    <rect x="-362" y="-241" width="724" height="482" rx="3" fill="#d9b4ab" filter="url(#shadow)"/>
+    <path d="M-362 -241L0 32 362 -241M-362 241L-110 -40M362 241L110 -40" fill="none" stroke="#9d6f70" stroke-width="2" opacity=".55"/>
+  </g>
+  <g transform="translate(600 440) rotate(-6)">
+    <rect x="-374" y="-252" width="748" height="504" rx="3" fill="url(#paper)" filter="url(#shadow)"/>
+    <rect x="-374" y="-252" width="748" height="504" rx="3" fill="url(#paperdots)"/>
+    <rect x="-353" y="-231" width="706" height="462" rx="1" fill="none" stroke="#a27670" stroke-width="1.4"/>
+    <g fill="#5c1526">
+      <text x="-319" y="-178" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">A LITTLE NOTE FROM</text>
+      <text x="-320" y="-126" font-family="Georgia,serif" font-size="37" letter-spacing="1">Arya Ricci</text>
+      <path d="M-319 -102H-38" stroke="#b79a67" stroke-width="1.4"/>
+      <text x="-319" y="0" font-family="Georgia,serif" font-size="62" font-style="italic">Good things</text>
+      <text x="-319" y="72" font-family="Georgia,serif" font-size="62" font-style="italic">start here.</text>
+      <text x="-317" y="177" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">CHICAGO  /  WORLDWIDE</text>
+    </g>
+    <g transform="translate(235 -143) rotate(5)">
+      <rect x="-78" y="-69" width="156" height="138" rx="1" fill="#f9f0e4"/>
+      <rect x="-71" y="-62" width="142" height="124" fill="#5c1526" stroke="#f9f0e4" stroke-width="5" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <rect x="-58" y="-49" width="116" height="98" fill="none" stroke="#d9b4ab" stroke-width="1"/>
+      <path d="M0 -23C-10 -42 -40 -29 -31 -8C-26 3 -12 16 0 28C12 16 26 3 31 -8C40 -29 10 -42 0 -23Z" fill="none" stroke="#f4efe8" stroke-width="2.3"/>
+      <text x="0" y="43" font-family="Arial,sans-serif" font-size="9" letter-spacing="2.6" text-anchor="middle" fill="#f4efe8">WITH LOVE</text>
+    </g>
+    <g transform="translate(253 58)" stroke="#5c1526" fill="none" opacity=".52">
+      <circle r="48" stroke-width="1.4"/><circle r="40" stroke-width=".8"/>
+      <path d="M-18 0H18M0 -18V18M-12 -12L12 12M12 -12L-12 12" stroke-width="1.5"/>
+      <path d="M-133 63q18 -8 36 0t36 0t36 0M-133 75q18 -8 36 0t36 0t36 0M-133 87q18 -8 36 0t36 0t36 0" stroke-width="1.3"/>
+    </g>
+  </g>
+  <g fill="#f4efe8" opacity=".8" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" letter-spacing="5">
+    <text x="600" y="806">A R Y A  R I C C I  /  C R E A T I V E</text>
+  </g>
+  <g fill="#d9b4ab">
+    <path d="M126 185q0 22 22 22q-22 0 -22 22q0 -22 -22 -22q22 0 22 -22Z"/>
+    <path d="M1075 662q0 28 28 28q-28 0 -28 28q0 -28 -28 -28q28 0 28 -28Z"/>
+    <circle cx="1099" cy="645" r="3"/>
+  </g>
+</svg>
